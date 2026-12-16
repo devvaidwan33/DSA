@@ -1,13 +1,6 @@
 class Solution {
     public double myPow(double x, int n) {
         double res=0;
-        if(n==Integer.MIN_VALUE){
-            n=Integer.MAX_VALUE;
-            res=solve(x,n);
-            res= res*x;
-            return 1.0/res;
-        }
-        
         if(n<0){
              n=-n;
              res=solve(x,n);
