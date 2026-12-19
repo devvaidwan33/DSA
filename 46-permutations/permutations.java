@@ -1,9 +1,11 @@
 class Solution {
     // index represent which space we need to fill
     // i represent which elemnt we need to bring at index
-    //ex 1,2,3   for i=0 we need all numbers 1,2,3 at index=0 then index become ++ for index i we need all numbers 1,2,3
-    // so for loop should start from index for every index when ever solve calls then next loop should start form index
-    //bcz  let say index =1 and i=0 ..lets say 1,0 swap first if we start loop from 0 the next time whenever loops start after call solve ,, it will start from 0 then we check for 1,0  which we already checked in 0th index 0,1
+    // so aagr hum i=0 se start karete hai to i=0 index=0 hoga or new recursive call hogi jisme index=1 ho jayega or 0,1 swap ho jayenge jiise hamari approach ki 1 index ko fix karo or baki do ko swap karo but iise har index ke liye fixed postion hi change ho jayegi or extra combinations generate ho jaynge 
+    // agr i=index rkhe to phli baar i or index same honge or aaps m change ho which gives same given aaray 1,2,3
+    // first base cond ke baad jab parent p aayenge tab index = 0 i=0 then i change hokar 1 ho jayenge jise result 2,1,3 hoga
+    //firse backtrack karenge is baar i=2 ho jayenga or is baar 3,2,1 generate hoga  
+    // ab index=0 ke liye sare i cal hogye ab hame index =1 ke liye check karna hai
     private void swap(int[] nums, int i, int index){
         int temp=nums[i];
         nums[i]=nums[index];
@@ -28,8 +30,9 @@ class Solution {
             if(set.contains(nums[i])){
                 continue;
             }
-             swap(nums,i,index);
+            
             set.add(nums[i]);
+             swap(nums,i,index);
             solve(nums,index+1, result);
             swap(nums,i,index);
 
